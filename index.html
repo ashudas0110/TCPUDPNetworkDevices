@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Concepts Visual Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .tcp-udp-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .protocol-box {
+            border: 3px solid;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .protocol-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .tcp-box {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        }
+        
+        .udp-box {
+            border-color: #2ecc71;
+            background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+        }
+        
+        .protocol-title {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .tcp-title { color: #e74c3c; }
+        .udp-title { color: #27ae60; }
+        
+        .feature-list {
+            text-align: left;
+            margin: 15px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 5px;
+        }
+        
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+        
+        .tcp-icon { background: #e74c3c; }
+        .udp-icon { background: #27ae60; }
+        
+        .handshake-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .client, .server {
+            width: 100px;
+            height: 150px;
+            border: 3px solid #007bff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .handshake-steps {
+            flex: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .step {
+            margin: 20px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .arrow-right, .arrow-left {
+            font-size: 1.5em;
+            color: #007bff;
+            font-weight: bold;
+        }
+        
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .device-card {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            transition: all 0.3s ease;
+        }
+        
+        .device-card:hover {
+            border-color: #007bff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .device-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .device-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+        
+        .hub-icon { background: #6c757d; }
+        .switch-icon { background: #17a2b8; }
+        .router-icon { background: #28a745; }
+        .gateway-icon { background: #ffc107; }
+        
+        .port-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .port-card {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        
+        .port-card:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #bbdefb, #90caf9);
+        }
+        
+        .port-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1976d2;
+        }
+        
+        .port-protocol {
+            font-weight: bold;
+            color: #0d47a1;
+            margin: 5px 0;
+        }
+        
+        .subnet-calculator {
+            background: #f1f3f4;
+            border: 2px solid #34495e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .calc-input {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .calc-input input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        
+        .calc-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        .calc-button:hover {
+            background: #0056b3;
+        }
+        
+        .result-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .quiz-container {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .quiz-question {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .quiz-options {
+            margin: 15px 0;
+        }
+        
+        .quiz-option {
+            display: block;
+            margin: 8px 0;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: background 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .quiz-option.correct {
+            background: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #dc3545;
+        }
+        
+        .explanation {
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>📡 Networking Concepts Visual Guide</h1>
+    
+    <div class="container">
+        <!-- TCP vs UDP Comparison -->
+        <div class="section">
+            <h2>TCP vs UDP Protocol Comparison</h2>
+            <div class="tcp-udp-comparison">
+                <div class="protocol-box tcp-box">
+                    <div class="protocol-title tcp-title">TCP</div>
+                    <div class="protocol-subtitle">Transmission Control Protocol</div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Connection-oriented
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Reliable delivery
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Error detection & correction
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Flow control
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Acknowledgments
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon tcp-icon"></div>
+                            Slower but reliable
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; font-weight: bold;">
+                        Use Cases: Web browsing, Email, File transfer
+                    </div>
+                </div>
+                
+                <div class="protocol-box udp-box">
+                    <div class="protocol-title udp-title">UDP</div>
+                    <div class="protocol-subtitle">User Datagram Protocol</div>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            Connectionless
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            Best effort delivery
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            No error correction
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            No flow control
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            Minimal overhead
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon udp-icon"></div>
+                            Faster but unreliable
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; font-weight: bold;">
+                        Use Cases: Video streaming, Gaming, DNS queries
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TCP Three-Way Handshake -->
+            <h3>TCP Three-Way Handshake Process</h3>
+            <div class="handshake-diagram">
+                <div class="client">CLIENT</div>
+                <div class="handshake-steps">
+                    <div class="step">
+                        <div class="arrow-right">→</div> <strong>Step 1:</strong> SYN (seq=1000)
+                        <div style="font-size: 0.9em; color: #666;">Client requests connection</div>
+                    </div>
+                    <div class="step">
+                        <div class="arrow-left">←</div> <strong>Step 2:</strong> SYN-ACK (seq=2000, ack=1001)
+                        <div style="font-size: 0.9em; color: #666;">Server acknowledges and requests connection</div>
+                    </div>
+                    <div class="step">
+                        <div class="arrow-right">→</div> <strong>Step 3:</strong> ACK (seq=1001, ack=2001)
+                        <div style="font-size: 0.9em; color: #666;">Client acknowledges, connection established</div>
+                    </div>
+                </div>
+                <div class="server">SERVER</div>
+            </div>
+        </div>
+        
+        <!-- Network Devices -->
+        <div class="section">
+            <h2>Network Devices Detailed Comparison</h2>
+            <div class="devices-grid">
+                <div class="device-card">
+                    <div class="device-title">
+                        <div class="device-icon hub-icon"></div>
+                        HUB
+                    </div>
+                    <div><strong>OSI Layer:</strong> Physical (1)</div>
+                    <div><strong>Function:</strong> Signal repeater</div>
+                    <div><strong>Method:</strong> Broadcasts to all ports</div>
+                    <div><strong>Collision Domains:</strong> 1 (shared)</div>
+                    <div><strong>Duplex:</strong> Half-duplex</div>
+                    <div><strong>Intelligence:</strong> None</div>
+                    <div style="margin-top: 10px; color: #dc3545; font-weight: bold;">⚠️ Largely obsolete</div>
+                </div>
+                
+                <div class="device-card">
+                    <div class="device-title">
+                        <div class="device-icon switch-icon"></div>
+                        SWITCH
+                    </div>
+                    <div><strong>OSI Layer:</strong> Data Link (2)</div>
+                    <div><strong>Function:</strong> Frame forwarding</div>
+                    <div><strong>Method:</strong> MAC address table</div>
+                    <div><strong>Collision Domains:</strong> 1 per port</div>
+                    <div><strong>Duplex:</strong> Full-duplex</div>
+                    <div><strong>Intelligence:</strong> MAC learning</div>
+                    <div style="margin-top: 10px; color: #28a745; font-weight: bold;">✅ Modern standard</div>
+                </div>
+                
+                <div class="device-card">
+                    <div class="device-title">
+                        <div class="device-icon router-icon"></div>
+                        ROUTER
+                    </div>
+                    <div><strong>OSI Layer:</strong> Network (3)</div>
+                    <div><strong>Function:</strong> Packet routing</div>
+                    <div><strong>Method:</strong> Routing table</div>
+                    <div><strong>Collision Domains:</strong> 1 per port</div>
+                    <div><strong>Duplex:</strong> Full-duplex</div>
+                    <div><strong>Intelligence:</strong> Path determination</div>
+                    <div style="margin-top: 10px; color: #007bff; font-weight: bold;">🌐 Inter-network</div>
+                </div>
+                
+                <div class="device-card">
+                    <div class="device-title">
+                        <div class="device-icon gateway-icon"></div>
+                        GATEWAY
+                    </div>
+                    <div><strong>OSI Layer:</strong> All layers (1-7)</div>
+                    <div><strong>Function:</strong> Protocol conversion</div>
+                    <div><strong>Method:</strong> Application-aware</div>
+                    <div><strong>Collision Domains:</strong> Varies</div>
+                    <div><strong>Duplex:</strong> Full-duplex</div>
+                    <div><strong>Intelligence:</strong> Protocol translation</div>
+                    <div style="margin-top: 10px; color: #ffc107; font-weight: bold;">🔄 Protocol bridge</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Port Numbers -->
+        <div class="section">
+            <h2>Essential Port Numbers for PFRDA Exam</h2>
+            <div class="port-table">
+                <div class="port-card">
+                    <div class="port-number">80</div>
+                    <div class="port-protocol">HTTP</div>
+                    <div>Web traffic</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">443</div>
+                    <div class="port-protocol">HTTPS</div>
+                    <div>Secure web</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">21</div>
+                    <div class="port-protocol">FTP</div>
+                    <div>File transfer</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">22</div>
+                    <div class="port-protocol">SSH</div>
+                    <div>Secure shell</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">23</div>
+                    <div class="port-protocol">Telnet</div>
+                    <div>Remote terminal</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">25</div>
+                    <div class="port-protocol">SMTP</div>
+                    <div>Email sending</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">53</div>
+                    <div class="port-protocol">DNS</div>
+                    <div>Name resolution</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">110</div>
+                    <div class="port-protocol">POP3</div>
+                    <div>Email retrieval</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">143</div>
+                    <div class="port-protocol">IMAP</div>
+                    <div>Email access</div>
+                </div>
+                <div class="port-card">
+                    <div class="port-number">161</div>
+                    <div class="port-protocol">SNMP</div>
+                    <div>Network mgmt</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subnetting Calculator -->
+        <div class="section">
+            <h2>Interactive Subnetting Calculator</h2>
+            <div class="subnet-calculator">
+                <h3>Subnet Calculator Tool</h3>
+                <div class="calc-input">
+                    <label>IP Address:</label>
+                    <input type="text" id="ipAddress" placeholder="192.168.1.0" value="192.168.1.0">
+                </div>
+                <div class="calc-input">
+                    <label>Subnet Mask:</label>
+                    <input type="text" id="subnetMask" placeholder="255.255.255.0" value="255.255.255.0">
+                </div>
+                <div class="calc-input">
+                    <button class="calc-button" onclick="calculateSubnet()">Calculate Subnet Info</button>
+                </div>
+                <div id="subnetResult" class="result-box"></div>
+            </div>
+        </div>
+        
+        <!-- Interactive Quiz -->
+        <div class="section">
+            <div class="quiz-container">
+                <h2 style="color: white; border-bottom: 3px solid white;">🧠 Quick Practice Quiz</h2>
+                
+                <div class="quiz-question">
+                    <h3>Question 1: Which device operates at Layer 2 of the OSI model?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q1')">A) Router</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, true, 'q1')">B) Switch</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q1')">C) Gateway</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q1')">D) Hub</button>
+                    </div>
+                    <div id="q1-explanation" class="explanation">
+                        <strong>Correct Answer: B) Switch</strong><br>
+                        Switches operate at the Data Link Layer (Layer 2) and make forwarding decisions based on MAC addresses. Hubs operate at Physical Layer (Layer 1), Routers at Network Layer (Layer 3), and Gateways can operate at all layers.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>Question 2: What is the default port for HTTPS?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q2')">A) 80</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, true, 'q2')">B) 443</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q2')">C) 8080</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q2')">D) 8443</button>
+                    </div>
+                    <div id="q2-explanation" class="explanation">
+                        <strong>Correct Answer: B) 443</strong><br>
+                        HTTPS (HTTP Secure) uses port 443 by default. Port 80 is for HTTP, while 8080 and 8443 are alternative ports sometimes used for web services.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>Question 3: How many host addresses are available in a /26 subnet?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q3')">A) 64</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, true, 'q3')">B) 62</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q3')">C) 60</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, false, 'q3')">D) 58</button>
+                    </div>
+                    <div id="q3-explanation" class="explanation">
+                        <strong>Correct Answer: B) 62</strong><br>
+                        A /26 subnet has 6 host bits (32-26=6). 2^6 = 64 total addresses. Subtract 2 for network and broadcast addresses: 64-2 = 62 usable host addresses.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Firewall Types -->
+        <div class="section">
+            <h2>Firewall Types and Security Levels</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="border: 3px solid #6c757d; border-radius: 10px; padding: 20px; background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+                    <h3 style="color: #6c757d; margin-top: 0;">🛡️ Packet Filtering</h3>
+                    <div><strong>Security Level:</strong> Basic</div>
+                    <div><strong>Inspection:</strong> Headers only</div>
+                    <div><strong>State:</strong> Stateless</div>
+                    <div><strong>Speed:</strong> Fast</div>
+                    <div><strong>Cost:</strong> Low</div>
+                    <div style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                        Examines source/destination IP, ports, and protocol type
+                    </div>
+                </div>
+                
+                <div style="border: 3px solid #ffc107; border-radius: 10px; padding: 20px; background: linear-gradient(135deg, #fff3cd, #ffeaa7);">
+                    <h3 style="color: #856404; margin-top: 0;">🔍 Stateful Inspection</h3>
+                    <div><strong>Security Level:</strong> Intermediate</div>
+                    <div><strong>Inspection:</strong> Headers + State</div>
+                    <div><strong>State:</strong> Stateful</div>
+                    <div><strong>Speed:</strong> Medium</div>
+                    <div><strong>Cost:</strong> Medium</div>
+                    <div style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                        Tracks connection state and context
+                    </div>
+                </div>
+                
+                <div style="border: 3px solid #28a745; border-radius: 10px; padding: 20px; background: linear-gradient(135deg, #d4edda, #a3d977);">
+                    <h3 style="color: #155724; margin-top: 0;">🛡️ Application Layer</h3>
+                    <div><strong>Security Level:</strong> High</div>
+                    <div><strong>Inspection:</strong> Full content</div>
+                    <div><strong>State:</strong> Application-aware</div>
+                    <div><strong>Speed:</strong> Slower</div>
+                    <div><strong>Cost:</strong> High</div>
+                    <div style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                        Deep packet inspection and content filtering
+                    </div>
+                </div>
+                
+                <div style="border: 3px solid #dc3545; border-radius: 10px; padding: 20px; background: linear-gradient(135deg, #f8d7da, #f5b7b1);">
+                    <h3 style="color: #721c24; margin-top: 0;">🚀 Next-Generation</h3>
+                    <div><strong>Security Level:</strong> Advanced</div>
+                    <div><strong>Inspection:</strong> Multi-layer</div>
+                    <div><strong>State:</strong> Context-aware</div>
+                    <div><strong>Speed:</strong> Optimized</div>
+                    <div><strong>Cost:</strong> Very High</div>
+                    <div style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                        IPS, application control, user identity
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DNS Process -->
+        <div class="section">
+            <h2>DNS Resolution Process</h2>
+            <div style="background: #f1f3f4; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div style="padding: 15px; background: #e3f2fd; border-radius: 8px; border: 2px solid #1976d2;">
+                        <strong>User Device</strong><br>
+                        <small>Enters: www.example.com</small>
+                    </div>
+                    <div style="padding: 15px; background: #f3e5f5; border-radius: 8px; border: 2px solid #7b1fa2;">
+                        <strong>Local DNS Resolver</strong><br>
+                        <small>ISP or Corporate DNS</small>
+                    </div>
+                    <div style="padding: 15px; background: #e8f5e8; border-radius: 8px; border: 2px solid #388e3c;">
+                        <strong>Root DNS Server</strong><br>
+                        <small>Returns .com nameserver</small>
+                    </div>
+                    <div style="padding: 15px; background: #fff3e0; border-radius: 8px; border: 2px solid #f57c00;">
+                        <strong>Authoritative Server</strong><br>
+                        <small>Returns IP: 93.184.216.34</small>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 20px 0;">
+                    <div style="background: #d4edda; padding: 15px; border-radius: 8px; border: 2px solid #28a745;">
+                        <strong>DNS Resolution Steps:</strong><br>
+                        1. Browser cache check → 2. OS cache check → 3. Router cache check → 
+                        4. ISP DNS query → 5. Root server query → 6. TLD server query → 
+                        7. Authoritative server query → 8. IP address returned
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Advanced Practice Questions -->
+        <div class="section">
+            <h2>🎯 Advanced Exam-Style Questions</h2>
+            
+            <div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 10px; padding: 20px; margin: 15px 0;">
+                <h3>Scenario-Based Question:</h3>
+                <p><strong>A company has network 172.16.0.0/16 and needs 16 subnets with equal number of hosts. What is the new subnet mask and how many hosts per subnet?</strong></p>
+                
+                <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <strong>Solution Process:</strong><br>
+                    1. Need 16 subnets = 2^4, so we need 4 bits<br>
+                    2. Original mask: /16, New mask: /16 + 4 = /20<br>
+                    3. /20 = 255.255.240.0<br>
+                    4. Host bits: 32 - 20 = 12 bits<br>
+                    5. Hosts per subnet: 2^12 - 2 = 4094 hosts<br>
+                    <strong>Answer:</strong> Subnet mask = 255.255.240.0, Hosts = 4094
+                </div>
+            </div>
+            
+            <div style="background: #d1ecf1; border: 2px solid #17a2b8; border-radius: 10px; padding: 20px; margin: 15px 0;">
+                <h3>Protocol Analysis Question:</h3>
+                <p><strong>A web server receives a TCP segment with SYN flag set and sequence number 1000. What should be the server's response?</strong></p>
+                
+                <div style="background: white; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                    <strong>Answer:</strong> SYN-ACK with sequence number chosen by server (e.g., 2000) and acknowledgment number 1001<br>
+                    <strong>Explanation:</strong> This is part of TCP three-way handshake. Server responds with SYN-ACK, acknowledging client's sequence number + 1.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDetails(layerId) {
+            const allDetails = document.querySelectorAll('.layer-details');
+            allDetails.forEach(detail => {
+                if (detail.id !== layerId) {
+                    detail.classList.remove('active');
+                }
+            });
+            
+            const targetDetail = document.getElementById(layerId);
+            targetDetail.classList.toggle('active');
+        }
+        
+        function checkAnswer(button, isCorrect, questionId) {
+            const allOptions = button.parentElement.querySelectorAll('.quiz-option');
+            const explanation = document.getElementById(questionId + '-explanation');
+            
+            allOptions.forEach(option => {
+                option.disabled = true;
+                if (option === button) {
+                    option.classList.add(isCorrect ? 'correct' : 'incorrect');
+                } else if (option.textContent.includes('B)') && questionId === 'q1') {
+                    option.classList.add('correct');
+                } else if (option.textContent.includes('B)') && questionId === 'q2') {
+                    option.classList.add('correct');
+                } else if (option.textContent.includes('B)') && questionId === 'q3') {
+                    option.classList.add('correct');
+                }
+            });
+            
+            explanation.style.display = 'block';
+        }
+        
+        function calculateSubnet() {
+            const ip = document.getElementById('ipAddress').value;
+            const mask = document.getElementById('subnetMask').value;
+            const resultDiv = document.getElementById('subnetResult');
+            
+            try {
+                // Simple subnet calculation for demonstration
+                const ipParts = ip.split('.').map(Number);
+                const maskParts = mask.split('.').map(Number);
+                
+                // Calculate network address
+                const networkParts = ipParts.map((part, index) => part & maskParts[index]);
+                const networkAddress = networkParts.join('.');
+                
+                // Calculate broadcast address
+                const broadcastParts = networkParts.map((part, index) => part | (255 - maskParts[index]));
+                const broadcastAddress = broadcastParts.join('.');
+                
+                // Calculate number of hosts
+                const hostBits = maskParts.reduce((bits, octet) => {
+                    return bits + (8 - octet.toString(2).split('1').length + 1);
+                }, 0);
+                const totalHosts = Math.pow(2, hostBits);
+                const usableHosts = totalHosts - 2;
+                
+                // Calculate CIDR notation
+                const cidr = maskParts.reduce((bits, octet) => {
+                    return bits + octet.toString(2).split('1').length - 1;
+                }, 0);
+                
+                resultDiv.innerHTML = `
+                    <h4>Subnet Calculation Results:</h4>
+                    <div><strong>Network Address:</strong> ${networkAddress}</div>
+                    <div><strong>Broadcast Address:</strong> ${broadcastAddress}</div>
+                    <div><strong>First Host:</strong> ${networkParts[0]}.${networkParts[1]}.${networkParts[2]}.${networkParts[3] + 1}</div>
+                    <div><strong>Last Host:</strong> ${broadcastParts[0]}.${broadcastParts[1]}.${broadcastParts[2]}.${broadcastParts[3] - 1}</div>
+                    <div><strong>CIDR Notation:</strong> /${cidr}</div>
+                    <div><strong>Total Addresses:</strong> ${totalHosts}</div>
+                    <div><strong>Usable Hosts:</strong> ${usableHosts}</div>
+                `;
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                resultDiv.innerHTML = '<div style="color: #dc3545;">Please enter valid IP address and subnet mask</div>';
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        // Add visual enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'all 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
